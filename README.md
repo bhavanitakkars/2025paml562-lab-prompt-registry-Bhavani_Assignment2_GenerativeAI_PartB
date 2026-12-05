@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Enterprise Incident Management and Root Cause Analysis Assistant
 
 ## 1. Project Overview
@@ -181,3 +182,6 @@ Refer to `models/config.yaml` for model configuration details.
 ## 13. Reflection
 
 Project learnings, model observations, limitations, and future improvements are documented in `reports/reflection.md`.
+=======
+# Bhavani_Assignment2_GenerativeAI_PartB
+>>>>>>> fdc3dc52aff4e189e0190e1c2979d312659ae65d
