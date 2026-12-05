@@ -15,13 +15,6 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from registry.registry import PromptRegistry
-from schemas.incident_schemas import IncidentInput, IncidentOutput
-from schemas.severity_schemas import SeverityInput, SeverityOutput
-from schemas.business_rule_schemas import (
-    BusinessRuleInput,
-    BusinessRuleOutput,
-)
-from schemas.rca_schemas import RCAInput, RCAOutput
 from eval.metrics import calculate_metrics
 
 
@@ -30,15 +23,6 @@ CONFIG_PATH = PROJECT_ROOT / "models" / "config.yaml"
 RESULTS_DIR = PROJECT_ROOT / "eval" / "results"
 
 
-SCHEMAS = {
-    "incident_extractor": (IncidentInput, IncidentOutput),
-    "severity_classifier": (SeverityInput, SeverityOutput),
-    "business_rule_validator": (
-        BusinessRuleInput,
-        BusinessRuleOutput,
-    ),
-    "rca_report_generator": (RCAInput, RCAOutput),
-}
 
 
 # Fields suitable for deterministic structured comparison.
@@ -105,9 +89,12 @@ def load_config():
         return yaml.safe_load(file)
 
 
-def extract_json(response_text):
+def extract_json(response_text, strip_think=False):
     """Extract a JSON object from a model response."""
-    text = response_text.strip()
+    text = response_text
+    if strip_think:
+        text = re.sub(r"<think>.*?</think>", "", text, flags=re.S)
+    text = text.strip()
 
     try:
         return json.loads(text)
@@ -212,16 +199,16 @@ def call_model(model_tag, messages, temperature, seed, max_tokens):
 def evaluate_case(case, model, registry, prompt_version=None):
     prompt_id = case["prompt_id"]
 
-    if prompt_id not in SCHEMAS:
-        raise ValueError(f"Unknown prompt ID: {prompt_id}")
+    prompt_metadata = registry.get(prompt_id, prompt_version, model["id"])
 
-    input_schema, output_schema = SCHEMAS[prompt_id]
+    input_schema, output_schema = registry.resolve_schemas(
+        prompt_id, prompt_metadata["version"]
+    )
+    strip_think = prompt_metadata["model_variant"].get("strip_think_tags", False)
 
     # Validate the supplied golden-set input.
     validated_input = input_schema.model_validate(case["input"])
 
-    # Retrieve the latest registered prompt version.
-    prompt_metadata = registry.get(prompt_id, prompt_version)
     prompt_template = prompt_metadata["template"]
 
     user_message = (
@@ -265,7 +252,7 @@ def evaluate_case(case, model, registry, prompt_version=None):
 
     # First-pass JSON and Pydantic validation.
     try:
-        parsed_output = extract_json(response_text)
+        parsed_output = extract_json(response_text, strip_think)
         validated_output = output_schema.model_validate(parsed_output)
 
         first_pass_valid = True
@@ -310,7 +297,7 @@ def evaluate_case(case, model, registry, prompt_version=None):
                 model["max_tokens"],
             )
 
-            repaired_data = extract_json(repaired_text)
+            repaired_data = extract_json(repaired_text, strip_think)
             validated_output = output_schema.model_validate(repaired_data)
 
             repaired_valid = True
@@ -515,7 +502,15 @@ def main():
         )
 
     # Save detailed per-case JSONL.
-    jsonl_path = RESULTS_DIR / f"{model['id']}_results.jsonl"
+    if args.prompt_version:
+        stem = (
+            f"{model['id']}_incident_extractor_"
+            f"v{args.prompt_version.split('.')[0]}"
+        )
+    else:
+        stem = model["id"]
+
+    jsonl_path = RESULTS_DIR / f"{stem}_results.jsonl"
 
     with open(jsonl_path, "w", encoding="utf-8") as file:
         for result in results:
@@ -578,7 +573,7 @@ def main():
         "they are not automatically counted as correct."
     )
 
-    csv_path = RESULTS_DIR / f"{model['id']}_summary.csv"
+    csv_path = RESULTS_DIR / f"{stem}_summary.csv"
 
     with open(csv_path, "w", newline="", encoding="utf-8") as file:
         writer = csv.DictWriter(

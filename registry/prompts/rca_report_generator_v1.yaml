@@ -5,8 +5,8 @@ owner: "Bhavani"
 description: "Generate structured root cause analysis reports for enterprise software incidents."
 task_type: "report_generation"
 
-input_schema: "RCAInput"
-output_schema: "RCAOutput"
+input_schema: "schemas.rca_schemas.RCAInput"
+output_schema: "schemas.rca_schemas.RCAOutput"
 
 template: |
   You are a Senior Enterprise IT Root Cause Analysis Assistant.
@@ -89,9 +89,9 @@ template: |
   Return only JSON without Markdown or explanations.
 
 model_variants:
-  - "qwen"
-  - "deepseek"
-  - "gpt-oss-20b"
+  qwen: {}
+  deepseek: {strip_think_tags: true}
+  gpt_oss: {}
 
 default_params:
   temperature: 0.0

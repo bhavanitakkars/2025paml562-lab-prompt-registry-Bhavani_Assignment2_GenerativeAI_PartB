@@ -5,8 +5,8 @@ owner: "Bhavani"
 description: "Validate software incident assignments against simulated enterprise incident management policies."
 task_type: "business_rule_validation"
 
-input_schema: "BusinessRuleInput"
-output_schema: "BusinessRuleOutput"
+input_schema: "schemas.business_rule_schemas.BusinessRuleInput"
+output_schema: "schemas.business_rule_schemas.BusinessRuleOutput"
 
 template: |
   You are an Enterprise IT Incident Management Policy Validation Assistant.
@@ -73,9 +73,9 @@ template: |
   Return only JSON without Markdown or additional explanations.
 
 model_variants:
-  - "qwen"
-  - "deepseek"
-  - "gpt-oss-20b"
+  qwen: {}
+  deepseek: {strip_think_tags: true}
+  gpt_oss: {}
 
 default_params:
   temperature: 0.0

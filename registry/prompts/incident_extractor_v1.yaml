@@ -5,8 +5,8 @@ owner: "Bhavani"
 description: "Extract structured incident information from raw software incident reports."
 task_type: "information_extraction"
 
-input_schema: "IncidentInput"
-output_schema: "IncidentOutput"
+input_schema: "schemas.incident_schemas.IncidentInput"
+output_schema: "schemas.incident_schemas.IncidentOutput"
 
 template: |
   You are an Enterprise Software Incident Extraction Assistant.
@@ -33,9 +33,9 @@ template: |
   6. Do not provide explanations outside the JSON output.
 
 model_variants:
-  - "qwen"
-  - "deepseek"
-  - "gpt-oss-20b"
+  qwen: {}
+  deepseek: {strip_think_tags: true}
+  gpt_oss: {}
 
 default_params:
   temperature: 0.0

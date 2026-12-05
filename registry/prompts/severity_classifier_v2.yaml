@@ -5,8 +5,8 @@ owner: "Bhavani"
 description: "Advanced enterprise incident severity classification using business impact, service criticality, operational disruption and escalation policies."
 task_type: "classification"
 
-input_schema: "SeverityInput"
-output_schema: "SeverityOutput"
+input_schema: "schemas.severity_schemas.SeverityInput"
+output_schema: "schemas.severity_schemas.SeverityOutput"
 
 template: |
   ROLE AND OBJECTIVE
@@ -237,9 +237,9 @@ template: |
   7. Output conforms to the Pydantic schema.
 
 model_variants:
-  - "qwen"
-  - "deepseek"
-  - "gpt-oss-20b"
+  qwen: {}
+  deepseek: {strip_think_tags: true}
+  gpt_oss: {}
 
 default_params:
   temperature: 0.0

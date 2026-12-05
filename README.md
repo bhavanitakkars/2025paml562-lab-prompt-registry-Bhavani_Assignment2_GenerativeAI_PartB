@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Enterprise Incident Management and Root Cause Analysis Assistant
 
 ## 1. Project Overview
@@ -102,7 +101,17 @@ Each role has two versions:
 - v1.0.0 – Initial prompt version
 - v2.0.0 – Improved prompt version
 
-The registry supports semantic versioning and allows prompts to be retrieved by their role and version.
+The registry supports semantic versioning and allows prompts to be retrieved by id, version and model:
+
+```python
+from registry.registry import PromptRegistry
+reg = PromptRegistry()
+entry = reg.get("incident_extractor", version="2.0.0", model="deepseek")  # adds model_variant and params
+text = reg.render("incident_extractor", version="2.0.0", model="deepseek")
+in_model, out_model = reg.resolve_schemas("incident_extractor")
+```
+
+Each prompt file has `model_variants` keyed by the model ids in `models/config.yaml` (`qwen`, `deepseek`, `gpt_oss`). The DeepSeek variant sets `strip_think_tags`, which the evaluation harness applies before parsing JSON.
 
 The latest prompt version is used by default.
 
@@ -182,6 +191,28 @@ Refer to `models/config.yaml` for model configuration details.
 ## 13. Reflection
 
 Project learnings, model observations, limitations, and future improvements are documented in `reports/reflection.md`.
-=======
-# Bhavani_Assignment2_GenerativeAI_PartB
->>>>>>> fdc3dc52aff4e189e0190e1c2979d312659ae65d
+
+## 14. Reproduce the Evaluation
+
+```powershell
+# Full 20-case golden set for one model (ids from models/config.yaml: qwen, deepseek, gpt_oss)
+python eval/evaluate.py --model gpt_oss
+
+# Prompt version comparison (incident_extractor only, six cases)
+python eval/evaluate.py --model qwen --prompt-version 1.0.0
+python eval/evaluate.py --model qwen --prompt-version 2.0.0
+
+# Golden set schema check and prompt token counts
+python tests/validate_golden_set.py
+python token_count.py
+```
+
+The full 20-case Qwen result log is not included (it was overwritten); run `python eval/evaluate.py --model qwen` to regenerate it.
+
+Without `--prompt-version` each run writes `eval/results/<model>_results.jsonl` and `<model>_summary.csv`.
+With `--prompt-version` the files are named `<model>_incident_extractor_v<N>_*` so full-set logs are not overwritten.
+
+## 15. AI Assistant Declaration
+
+AI coding assistants were used for boilerplate (registry loader, metrics helpers, formatting of this report).
+The prompts, business rules, golden set and analysis are the author's own work.

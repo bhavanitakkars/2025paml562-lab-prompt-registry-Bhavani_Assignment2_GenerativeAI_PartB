@@ -5,8 +5,8 @@ owner: "Bhavani"
 description: "Classify software incidents based on business impact, affected users, and service criticality."
 task_type: "classification"
 
-input_schema: "SeverityInput"
-output_schema: "SeverityOutput"
+input_schema: "schemas.severity_schemas.SeverityInput"
+output_schema: "schemas.severity_schemas.SeverityOutput"
 
 template: |
   You are an Enterprise IT Incident Severity Classification Assistant.
@@ -66,9 +66,9 @@ template: |
   Do not include Markdown or explanations outside the JSON object.
 
 model_variants:
-  - "qwen"
-  - "deepseek"
-  - "gpt-oss-20b"
+  qwen: {}
+  deepseek: {strip_think_tags: true}
+  gpt_oss: {}
 
 default_params:
   temperature: 0.0

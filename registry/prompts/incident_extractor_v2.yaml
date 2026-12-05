@@ -5,8 +5,8 @@ owner: "Bhavani"
 description: "Advanced enterprise incident information extraction with evidence tracking, ambiguity handling, privacy awareness and strict structured output."
 task_type: "information_extraction"
 
-input_schema: "IncidentInput"
-output_schema: "IncidentOutput"
+input_schema: "schemas.incident_schemas.IncidentInput"
+output_schema: "schemas.incident_schemas.IncidentOutput"
 
 template: |
   ROLE AND OBJECTIVE
@@ -237,9 +237,9 @@ template: |
   7. The response contains no text outside the JSON object.
 
 model_variants:
-  - "qwen"
-  - "deepseek"
-  - "gpt-oss-20b"
+  qwen: {}
+  deepseek: {strip_think_tags: true}
+  gpt_oss: {}
 
 default_params:
   temperature: 0.0

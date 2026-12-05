@@ -8,9 +8,9 @@ input_schema: "schemas.business_rule_schemas.BusinessRuleInput"
 output_schema: "schemas.business_rule_schemas.BusinessRuleOutput"
 
 model_variants:
-  - "qwen"
-  - "deepseek"
-  - "gpt-oss-20b"
+  qwen: {}
+  deepseek: {strip_think_tags: true}
+  gpt_oss: {}
 
 default_params:
   temperature: 0.0

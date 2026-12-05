@@ -6,33 +6,11 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from schemas.incident_schemas import IncidentInput, IncidentOutput
-from schemas.severity_schemas import SeverityInput, SeverityOutput
-from schemas.business_rule_schemas import (
-    BusinessRuleInput,
-    BusinessRuleOutput,
-)
-from schemas.rca_schemas import RCAInput, RCAOutput
 
 
-SCHEMAS = {
-    "incident_extractor": {
-        "input": IncidentInput,
-        "output": IncidentOutput,
-    },
-    "severity_classifier": {
-        "input": SeverityInput,
-        "output": SeverityOutput,
-    },
-    "business_rule_validator": {
-        "input": BusinessRuleInput,
-        "output": BusinessRuleOutput,
-    },
-    "rca_report_generator": {
-        "input": RCAInput,
-        "output": RCAOutput,
-    },
-}
+from registry.registry import PromptRegistry
+
+REGISTRY = PromptRegistry()
 
 
 def validate_golden_set():
@@ -57,13 +35,7 @@ def validate_golden_set():
                 case_id = case["case_id"]
                 prompt_id = case["prompt_id"]
 
-                if prompt_id not in SCHEMAS:
-                    raise ValueError(
-                        f"Unknown prompt ID: {prompt_id}"
-                    )
-
-                input_schema = SCHEMAS[prompt_id]["input"]
-                output_schema = SCHEMAS[prompt_id]["output"]
+                input_schema, output_schema = REGISTRY.resolve_schemas(prompt_id)
 
                 input_schema.model_validate(case["input"])
                 input_passed += 1
@@ -87,8 +59,8 @@ def validate_golden_set():
     print("Output validations passed:", output_passed)
     print("Failed cases:", failed)
 
-    if failed == 0 and total == 20:
-        print("\nSUCCESS: All 20 golden cases passed!")
+    if failed == 0 and total >= 20:
+        print("\nSUCCESS: All golden cases passed!")
     else:
         print("\nWARNING: Review failed cases and dataset coverage.")
 
