@@ -1,0 +1,50 @@
+
+provider: ollama
+base_url: http://localhost:11434
+
+models:
+  - id: qwen
+    name: Qwen 2.5 7B
+    model_tag: qwen2.5:7b
+    family: Qwen
+    parameters: 7.6B
+    quantization: Q4_K_M
+    context_length: 32768
+    temperature: 0.0
+    seed: 42
+    max_tokens: 1500
+
+  - id: deepseek
+    name: DeepSeek R1 7B
+    model_tag: deepseek-r1:7b
+    family: DeepSeek
+    parameters: 7.6B
+    quantization: Q4_K_M
+    context_length: 131072
+    temperature: 0.0
+    seed: 42
+    max_tokens: 1500
+
+  - id: gpt_oss
+    name: OpenAI GPT-OSS 20B
+    model_tag: gpt-oss:20b
+    family: gpt-oss
+    parameters: 20.9B
+    quantization: MXFP4
+    context_length: 131072
+    temperature: 0.0
+    seed: 42
+    max_tokens: 1500
+
+evaluation:
+  dataset: data/golden_set.jsonl
+  random_seed: 42
+  schema_validation: true
+  save_per_case_logs: true
+  save_summary_csv: true
+
+hardware:
+  operating_system: Windows
+  ram_gb: 31.7
+  gpu: Intel Iris Xe Graphics
+  inference: CPU_or_Ollama_auto

@@ -1,0 +1,2 @@
+total_cases,schema_validity_first_pass_pct,schema_validity_after_repair_pct,task_accuracy_pct,total_rule_violations,latency_p50_ms,latency_p95_ms,total_input_tokens,total_output_tokens,total_tokens,model,model_tag,exact_match_pct,structured_field_accuracy_pct,structured_fields_checked,structured_fields_correct,text_fields_requiring_review,task_accuracy_note
+6,83.33,100.0,,0,42499.97,128990.09,8997,673,9670,qwen,qwen2.5:7b,0.0,100.0,18,18,30,Text fields require rubric-based review; they are not automatically counted as correct.

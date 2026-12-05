@@ -1,0 +1,2 @@
+total_cases,schema_validity_first_pass_pct,schema_validity_after_repair_pct,task_accuracy_pct,total_rule_violations,latency_p50_ms,latency_p95_ms,total_input_tokens,total_output_tokens,total_tokens,model,model_tag,exact_match_pct,structured_field_accuracy_pct,structured_fields_checked,structured_fields_correct,text_fields_requiring_review,task_accuracy_note
+20,90.0,100.0,,4,118529.34,376247.38,28141,8467,36608,gpt_oss,gpt-oss:20b,0.0,100.0,49,49,61,Text fields require rubric-based review; they are not automatically counted as correct.

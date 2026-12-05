@@ -1,0 +1,9 @@
+prompt_id,version,file,token_count
+business_rule_validator,1.0.0,business_rule_validator_v1.yaml,400
+business_rule_validator,2.0.0,business_rule_validator_v2.yaml,935
+incident_extractor,1.0.0,incident_extractor_v1.yaml,131
+incident_extractor,2.0.0,incident_extractor_v2.yaml,1309
+rca_report_generator,1.0.0,rca_report_generator_v1.yaml,458
+rca_report_generator,2.0.0,rca_report_generator_v2.yaml,1222
+severity_classifier,1.0.0,severity_classifier_v1.yaml,340
+severity_classifier,2.0.0,severity_classifier_v2.yaml,1094
