@@ -1,0 +1,1 @@
+# Bhavani_Assignment2_GenerativeAI_PartB
